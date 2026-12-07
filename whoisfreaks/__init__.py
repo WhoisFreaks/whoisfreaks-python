@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.25.0"
+__version__ = "0.25.1"
 
 # import apis into sdk package
 from whoisfreaks.api.asnwhois_api import ASNWHOISApi
