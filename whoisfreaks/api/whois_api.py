@@ -17,7 +17,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
@@ -910,9 +910,14 @@ class WHOISApi:
     @validate_call
     def whois_reverse(
         self,
-        keyword: Annotated[StrictStr, Field(description="Keyword to search across WHOIS records")],
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="Page number")] = None,
         format: Optional[StrictStr] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or as a regex.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -926,15 +931,26 @@ class WHOISApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ReverseWhoisResponse:
-        """Reverse WHOIS lookup by keyword
+        """Reverse WHOIS lookup by keyword, email, owner or company
 
+        Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
-        :param keyword: Keyword to search across WHOIS records (required)
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
         :type keyword: str
         :param page: Page number
         :type page: int
         :param format:
         :type format: str
+        :param email: Email address in the WHOIS record, matched exactly or as a regex.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -961,6 +977,11 @@ class WHOISApi:
             keyword=keyword,
             page=page,
             format=format,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -984,9 +1005,14 @@ class WHOISApi:
     @validate_call
     def whois_reverse_with_http_info(
         self,
-        keyword: Annotated[StrictStr, Field(description="Keyword to search across WHOIS records")],
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="Page number")] = None,
         format: Optional[StrictStr] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or as a regex.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1000,15 +1026,26 @@ class WHOISApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ReverseWhoisResponse]:
-        """Reverse WHOIS lookup by keyword
+        """Reverse WHOIS lookup by keyword, email, owner or company
 
+        Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
-        :param keyword: Keyword to search across WHOIS records (required)
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
         :type keyword: str
         :param page: Page number
         :type page: int
         :param format:
         :type format: str
+        :param email: Email address in the WHOIS record, matched exactly or as a regex.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1035,6 +1072,11 @@ class WHOISApi:
             keyword=keyword,
             page=page,
             format=format,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1058,9 +1100,14 @@ class WHOISApi:
     @validate_call
     def whois_reverse_without_preload_content(
         self,
-        keyword: Annotated[StrictStr, Field(description="Keyword to search across WHOIS records")],
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="Page number")] = None,
         format: Optional[StrictStr] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or as a regex.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1074,15 +1121,26 @@ class WHOISApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Reverse WHOIS lookup by keyword
+        """Reverse WHOIS lookup by keyword, email, owner or company
 
+        Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
-        :param keyword: Keyword to search across WHOIS records (required)
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
         :type keyword: str
         :param page: Page number
         :type page: int
         :param format:
         :type format: str
+        :param email: Email address in the WHOIS record, matched exactly or as a regex.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1109,6 +1167,11 @@ class WHOISApi:
             keyword=keyword,
             page=page,
             format=format,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1130,6 +1193,11 @@ class WHOISApi:
         keyword,
         page,
         format,
+        email,
+        owner,
+        company,
+        mode,
+        exact,
         _request_auth,
         _content_type,
         _headers,
@@ -1163,6 +1231,26 @@ class WHOISApi:
         if format is not None:
             
             _query_params.append(('format', format))
+            
+        if email is not None:
+            
+            _query_params.append(('email', email))
+            
+        if owner is not None:
+            
+            _query_params.append(('owner', owner))
+            
+        if company is not None:
+            
+            _query_params.append(('company', company))
+            
+        if mode is not None:
+            
+            _query_params.append(('mode', mode))
+            
+        if exact is not None:
+            
+            _query_params.append(('exact', exact))
             
         # process the header parameters
         # process the form parameters

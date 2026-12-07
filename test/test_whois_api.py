@@ -51,7 +51,7 @@ class TestWHOISApi(unittest.TestCase):
     def test_whois_reverse(self) -> None:
         """Test case for whois_reverse
 
-        Reverse WHOIS lookup by keyword
+        Reverse WHOIS lookup by keyword, email, owner or company
         """
         pass
 

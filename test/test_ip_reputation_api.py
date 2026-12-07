@@ -34,10 +34,24 @@ class TestIPReputationApi(unittest.TestCase):
         """
         pass
 
+    def test_bulk_ip_reputation_v2(self) -> None:
+        """Test case for bulk_ip_reputation_v2
+
+        Bulk IP Reputation (v2.0)
+        """
+        pass
+
     def test_ip_reputation(self) -> None:
         """Test case for ip_reputation
 
         IP Reputation Lookup
+        """
+        pass
+
+    def test_ip_reputation_v2(self) -> None:
+        """Test case for ip_reputation_v2
+
+        IP Reputation Lookup (v2.0)
         """
         pass
 

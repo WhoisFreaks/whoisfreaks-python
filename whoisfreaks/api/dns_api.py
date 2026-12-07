@@ -24,7 +24,10 @@ from whoisfreaks.models.bulk_dns_response import BulkDnsResponse
 from whoisfreaks.models.dns_bulk_request import DnsBulkRequest
 from whoisfreaks.models.dns_response import DnsResponse
 from whoisfreaks.models.historical_dns_response import HistoricalDnsResponse
+from whoisfreaks.models.historical_dns_response_v22 import HistoricalDnsResponseV22
 from whoisfreaks.models.reverse_dns_response import ReverseDnsResponse
+from whoisfreaks.models.reverse_dns_response_v22 import ReverseDnsResponseV22
+from whoisfreaks.models.reverse_dns_response_v23 import ReverseDnsResponseV23
 
 from whoisfreaks.api_client import ApiClient, RequestSerialized
 from whoisfreaks.api_response import ApiResponse
@@ -673,6 +676,711 @@ class DNSApi:
 
 
     @validate_call
+    def dns_historical_v22(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> HistoricalDnsResponseV22:
+        """Historical DNS Lookup (v2.2)
+
+        Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v22_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def dns_historical_v22_with_http_info(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[HistoricalDnsResponseV22]:
+        """Historical DNS Lookup (v2.2)
+
+        Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v22_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def dns_historical_v22_without_preload_content(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Historical DNS Lookup (v2.2)
+
+        Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v22_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _dns_historical_v22_serialize(
+        self,
+        domain_name,
+        type,
+        page,
+        sort,
+        sort_by,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if domain_name is not None:
+            
+            _query_params.append(('domainName', domain_name))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2.2/dns/historical',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def dns_historical_v23(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> HistoricalDnsResponseV22:
+        """Historical DNS Lookup (v2.3)
+
+        Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v23_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def dns_historical_v23_with_http_info(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[HistoricalDnsResponseV22]:
+        """Historical DNS Lookup (v2.3)
+
+        Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v23_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def dns_historical_v23_without_preload_content(
+        self,
+        domain_name: Annotated[StrictStr, Field(description="Domain to look up.")],
+        type: Annotated[StrictStr, Field(description="Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.")],
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Historical DNS Lookup (v2.3)
+
+        Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
+
+        :param domain_name: Domain to look up. (required)
+        :type domain_name: str
+        :param type: Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all. (required)
+        :type type: str
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_historical_v23_serialize(
+            domain_name=domain_name,
+            type=type,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "HistoricalDnsResponseV22",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _dns_historical_v23_serialize(
+        self,
+        domain_name,
+        type,
+        page,
+        sort,
+        sort_by,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if domain_name is not None:
+            
+            _query_params.append(('domainName', domain_name))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2.3/dns/historical',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def dns_live(
         self,
         type: Annotated[StrictStr, Field(description="all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME")],
@@ -997,9 +1705,10 @@ class DNSApi:
         self,
         value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
         type: StrictStr,
-        exact: Optional[StrictBool] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
         page: Optional[StrictInt] = None,
         format: Optional[StrictStr] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1021,12 +1730,14 @@ class DNSApi:
         :type value: str
         :param type: (required)
         :type type: str
-        :param exact:
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
         :type exact: bool
         :param page:
         :type page: int
         :param format:
         :type format: str
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1055,6 +1766,7 @@ class DNSApi:
             exact=exact,
             page=page,
             format=format,
+            sort=sort,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1081,9 +1793,10 @@ class DNSApi:
         self,
         value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
         type: StrictStr,
-        exact: Optional[StrictBool] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
         page: Optional[StrictInt] = None,
         format: Optional[StrictStr] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1105,12 +1818,14 @@ class DNSApi:
         :type value: str
         :param type: (required)
         :type type: str
-        :param exact:
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
         :type exact: bool
         :param page:
         :type page: int
         :param format:
         :type format: str
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1139,6 +1854,7 @@ class DNSApi:
             exact=exact,
             page=page,
             format=format,
+            sort=sort,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1165,9 +1881,10 @@ class DNSApi:
         self,
         value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
         type: StrictStr,
-        exact: Optional[StrictBool] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
         page: Optional[StrictInt] = None,
         format: Optional[StrictStr] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1189,12 +1906,14 @@ class DNSApi:
         :type value: str
         :param type: (required)
         :type type: str
-        :param exact:
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
         :type exact: bool
         :param page:
         :type page: int
         :param format:
         :type format: str
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1223,6 +1942,7 @@ class DNSApi:
             exact=exact,
             page=page,
             format=format,
+            sort=sort,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1247,6 +1967,7 @@ class DNSApi:
         exact,
         page,
         format,
+        sort,
         _request_auth,
         _content_type,
         _headers,
@@ -1289,6 +2010,10 @@ class DNSApi:
             
             _query_params.append(('format', format))
             
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1311,6 +2036,745 @@ class DNSApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v2.1/dns/reverse',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def dns_reverse_v22(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ReverseDnsResponseV22:
+        """Reverse DNS Lookup (v2.2)
+
+        Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v22_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def dns_reverse_v22_with_http_info(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ReverseDnsResponseV22]:
+        """Reverse DNS Lookup (v2.2)
+
+        Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v22_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def dns_reverse_v22_without_preload_content(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Reverse DNS Lookup (v2.2)
+
+        Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v22_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV22",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _dns_reverse_v22_serialize(
+        self,
+        value,
+        type,
+        exact,
+        page,
+        sort,
+        sort_by,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if value is not None:
+            
+            _query_params.append(('value', value))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if exact is not None:
+            
+            _query_params.append(('exact', exact))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2.2/dns/reverse',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def dns_reverse_v23(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ReverseDnsResponseV23:
+        """Reverse DNS Lookup (v2.3)
+
+        Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v23_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV23",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def dns_reverse_v23_with_http_info(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ReverseDnsResponseV23]:
+        """Reverse DNS Lookup (v2.3)
+
+        Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v23_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV23",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def dns_reverse_v23_without_preload_content(
+        self,
+        value: Annotated[StrictStr, Field(description="IP, CIDR, or record value")],
+        type: Annotated[StrictStr, Field(description="DNS record type to search by.")],
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.")] = None,
+        page: Annotated[Optional[StrictInt], Field(description="Page of results to return. Defaults to 1.")] = None,
+        sort: Annotated[Optional[StrictStr], Field(description="Sort direction. Omit to leave the results unsorted.")] = None,
+        sort_by: Annotated[Optional[StrictStr], Field(description="Field to sort on. Only applies when sort is given.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Reverse DNS Lookup (v2.3)
+
+        Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
+
+        :param value: IP, CIDR, or record value (required)
+        :type value: str
+        :param type: DNS record type to search by. (required)
+        :type type: str
+        :param exact: Set true to match value exactly. Defaults to false, where value is treated as a pattern and '*' matches any characters. Ignored for A and AAAA records, which always match the IP.
+        :type exact: bool
+        :param page: Page of results to return. Defaults to 1.
+        :type page: int
+        :param sort: Sort direction. Omit to leave the results unsorted.
+        :type sort: str
+        :param sort_by: Field to sort on. Only applies when sort is given.
+        :type sort_by: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._dns_reverse_v23_serialize(
+            value=value,
+            type=type,
+            exact=exact,
+            page=page,
+            sort=sort,
+            sort_by=sort_by,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseDnsResponseV23",
+            '408': "ErrorResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _dns_reverse_v23_serialize(
+        self,
+        value,
+        type,
+        exact,
+        page,
+        sort,
+        sort_by,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if value is not None:
+            
+            _query_params.append(('value', value))
+            
+        if type is not None:
+            
+            _query_params.append(('type', type))
+            
+        if exact is not None:
+            
+            _query_params.append(('exact', exact))
+            
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if sort is not None:
+            
+            _query_params.append(('sort', sort))
+            
+        if sort_by is not None:
+            
+            _query_params.append(('sortBy', sort_by))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2.3/dns/reverse',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

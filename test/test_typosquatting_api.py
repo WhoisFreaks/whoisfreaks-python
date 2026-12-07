@@ -27,6 +27,13 @@ class TestTyposquattingApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_subdomain_typosquatting(self) -> None:
+        """Test case for subdomain_typosquatting
+
+        Subdomain Typosquatting Lookup
+        """
+        pass
+
     def test_typosquatting(self) -> None:
         """Test case for typosquatting
 

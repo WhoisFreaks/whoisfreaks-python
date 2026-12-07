@@ -41,6 +41,20 @@ class TestDNSApi(unittest.TestCase):
         """
         pass
 
+    def test_dns_historical_v22(self) -> None:
+        """Test case for dns_historical_v22
+
+        Historical DNS Lookup (v2.2)
+        """
+        pass
+
+    def test_dns_historical_v23(self) -> None:
+        """Test case for dns_historical_v23
+
+        Historical DNS Lookup (v2.3)
+        """
+        pass
+
     def test_dns_live(self) -> None:
         """Test case for dns_live
 
@@ -52,6 +66,20 @@ class TestDNSApi(unittest.TestCase):
         """Test case for dns_reverse
 
         Reverse DNS Lookup
+        """
+        pass
+
+    def test_dns_reverse_v22(self) -> None:
+        """Test case for dns_reverse_v22
+
+        Reverse DNS Lookup (v2.2)
+        """
+        pass
+
+    def test_dns_reverse_v23(self) -> None:
+        """Test case for dns_reverse_v23
+
+        Reverse DNS Lookup (v2.3)
         """
         pass
 

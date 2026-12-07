@@ -25,6 +25,7 @@ from whoisfreaks.models.bulk_dns_response import BulkDnsResponse
 from whoisfreaks.models.bulk_domain_availability_request import BulkDomainAvailabilityRequest
 from whoisfreaks.models.bulk_domain_availability_response import BulkDomainAvailabilityResponse
 from whoisfreaks.models.bulk_geolocation_request import BulkGeolocationRequest
+from whoisfreaks.models.bulk_ip_reputation_v2_request import BulkIpReputationV2Request
 from whoisfreaks.models.bulk_whois_item import BulkWhoisItem
 from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
 from whoisfreaks.models.bulk_whois_response import BulkWhoisResponse
@@ -38,6 +39,7 @@ from whoisfreaks.models.date_range_status import DateRangeStatus
 from whoisfreaks.models.dga_features import DgaFeatures
 from whoisfreaks.models.dga_score import DgaScore
 from whoisfreaks.models.dns_bulk_request import DnsBulkRequest
+from whoisfreaks.models.dns_entry_v22 import DnsEntryV22
 from whoisfreaks.models.dns_record import DnsRecord
 from whoisfreaks.models.dns_response import DnsResponse
 from whoisfreaks.models.domain_availability_item import DomainAvailabilityItem
@@ -52,6 +54,7 @@ from whoisfreaks.models.geo_company import GeoCompany
 from whoisfreaks.models.geo_network import GeoNetwork
 from whoisfreaks.models.geolocation_response import GeolocationResponse
 from whoisfreaks.models.historical_dns_response import HistoricalDnsResponse
+from whoisfreaks.models.historical_dns_response_v22 import HistoricalDnsResponseV22
 from whoisfreaks.models.inet_num import InetNum
 from whoisfreaks.models.ip_location import IpLocation
 from whoisfreaks.models.ip_reputation_response import IpReputationResponse
@@ -72,6 +75,8 @@ from whoisfreaks.models.reputation_signal import ReputationSignal
 from whoisfreaks.models.reputation_signals import ReputationSignals
 from whoisfreaks.models.reseller_contact import ResellerContact
 from whoisfreaks.models.reverse_dns_response import ReverseDnsResponse
+from whoisfreaks.models.reverse_dns_response_v22 import ReverseDnsResponseV22
+from whoisfreaks.models.reverse_dns_response_v23 import ReverseDnsResponseV23
 from whoisfreaks.models.reverse_whois_response import ReverseWhoisResponse
 from whoisfreaks.models.risk_category import RiskCategory
 from whoisfreaks.models.route import Route
@@ -97,6 +102,8 @@ from whoisfreaks.models.subdomains_response import SubdomainsResponse
 from whoisfreaks.models.threat_feed_status import ThreatFeedStatus
 from whoisfreaks.models.threat_source import ThreatSource
 from whoisfreaks.models.trust_signals import TrustSignals
+from whoisfreaks.models.typosquat_subdomain import TyposquatSubdomain
+from whoisfreaks.models.typosquat_subdomains_response import TyposquatSubdomainsResponse
 from whoisfreaks.models.typosquatting_domain import TyposquattingDomain
 from whoisfreaks.models.typosquatting_response import TyposquattingResponse
 from whoisfreaks.models.update_frequencies import UpdateFrequencies

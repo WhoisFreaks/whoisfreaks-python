@@ -16,6 +16,7 @@ docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
 docs/BulkGeolocationRequest.md
+docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
@@ -34,6 +35,7 @@ docs/DatabasesIPGeolocationApi.md
 docs/DatabasesIPSecurityApi.md
 docs/DatabasesIPWHOISApi.md
 docs/DatabasesNewlyRegisteredApi.md
+docs/DatabasesStreamingApi.md
 docs/DatabasesSubdomainsApi.md
 docs/DatabasesThreatFeedApi.md
 docs/DatabasesWHOISApi.md
@@ -41,6 +43,7 @@ docs/DateRangeStatus.md
 docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
+docs/DnsEntryV22.md
 docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
@@ -58,6 +61,7 @@ docs/GeoNetwork.md
 docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
+docs/HistoricalDnsResponseV22.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -80,6 +84,8 @@ docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
 docs/ReverseDnsResponse.md
+docs/ReverseDnsResponseV22.md
+docs/ReverseDnsResponseV23.md
 docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
@@ -108,6 +114,8 @@ docs/SubdomainsResponse.md
 docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
+docs/TyposquatSubdomain.md
+docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
 docs/TyposquattingResponse.md
@@ -138,6 +146,7 @@ test/test_bulk_dns_response.py
 test/test_bulk_domain_availability_request.py
 test/test_bulk_domain_availability_response.py
 test/test_bulk_geolocation_request.py
+test/test_bulk_ip_reputation_v2_request.py
 test/test_bulk_whois_item.py
 test/test_bulk_whois_request.py
 test/test_bulk_whois_response.py
@@ -155,6 +164,7 @@ test/test_databases_ip_geolocation_api.py
 test/test_databases_ip_security_api.py
 test/test_databases_ipwhois_api.py
 test/test_databases_newly_registered_api.py
+test/test_databases_streaming_api.py
 test/test_databases_subdomains_api.py
 test/test_databases_threat_feed_api.py
 test/test_databases_whois_api.py
@@ -163,6 +173,7 @@ test/test_dga_features.py
 test/test_dga_score.py
 test/test_dns_api.py
 test/test_dns_bulk_request.py
+test/test_dns_entry_v22.py
 test/test_dns_record.py
 test/test_dns_response.py
 test/test_domain_availability_api.py
@@ -180,6 +191,7 @@ test/test_geo_network.py
 test/test_geolocation_api.py
 test/test_geolocation_response.py
 test/test_historical_dns_response.py
+test/test_historical_dns_response_v22.py
 test/test_inet_num.py
 test/test_ip_location.py
 test/test_ip_reputation_api.py
@@ -202,6 +214,8 @@ test/test_reputation_signal.py
 test/test_reputation_signals.py
 test/test_reseller_contact.py
 test/test_reverse_dns_response.py
+test/test_reverse_dns_response_v22.py
+test/test_reverse_dns_response_v23.py
 test/test_reverse_whois_response.py
 test/test_risk_category.py
 test/test_route.py
@@ -230,6 +244,8 @@ test/test_subdomains_response.py
 test/test_threat_feed_status.py
 test/test_threat_source.py
 test/test_trust_signals.py
+test/test_typosquat_subdomain.py
+test/test_typosquat_subdomains_response.py
 test/test_typosquatting_api.py
 test/test_typosquatting_domain.py
 test/test_typosquatting_response.py
@@ -254,6 +270,7 @@ whoisfreaks/api/databases_ip_geolocation_api.py
 whoisfreaks/api/databases_ip_security_api.py
 whoisfreaks/api/databases_ipwhois_api.py
 whoisfreaks/api/databases_newly_registered_api.py
+whoisfreaks/api/databases_streaming_api.py
 whoisfreaks/api/databases_subdomains_api.py
 whoisfreaks/api/databases_threat_feed_api.py
 whoisfreaks/api/databases_whois_api.py
@@ -283,6 +300,7 @@ whoisfreaks/models/bulk_dns_response.py
 whoisfreaks/models/bulk_domain_availability_request.py
 whoisfreaks/models/bulk_domain_availability_response.py
 whoisfreaks/models/bulk_geolocation_request.py
+whoisfreaks/models/bulk_ip_reputation_v2_request.py
 whoisfreaks/models/bulk_whois_item.py
 whoisfreaks/models/bulk_whois_request.py
 whoisfreaks/models/bulk_whois_response.py
@@ -296,6 +314,7 @@ whoisfreaks/models/date_range_status.py
 whoisfreaks/models/dga_features.py
 whoisfreaks/models/dga_score.py
 whoisfreaks/models/dns_bulk_request.py
+whoisfreaks/models/dns_entry_v22.py
 whoisfreaks/models/dns_record.py
 whoisfreaks/models/dns_response.py
 whoisfreaks/models/domain_availability_item.py
@@ -310,6 +329,7 @@ whoisfreaks/models/geo_company.py
 whoisfreaks/models/geo_network.py
 whoisfreaks/models/geolocation_response.py
 whoisfreaks/models/historical_dns_response.py
+whoisfreaks/models/historical_dns_response_v22.py
 whoisfreaks/models/inet_num.py
 whoisfreaks/models/ip_location.py
 whoisfreaks/models/ip_reputation_response.py
@@ -330,6 +350,8 @@ whoisfreaks/models/reputation_signal.py
 whoisfreaks/models/reputation_signals.py
 whoisfreaks/models/reseller_contact.py
 whoisfreaks/models/reverse_dns_response.py
+whoisfreaks/models/reverse_dns_response_v22.py
+whoisfreaks/models/reverse_dns_response_v23.py
 whoisfreaks/models/reverse_whois_response.py
 whoisfreaks/models/risk_category.py
 whoisfreaks/models/route.py
@@ -355,6 +377,8 @@ whoisfreaks/models/subdomains_response.py
 whoisfreaks/models/threat_feed_status.py
 whoisfreaks/models/threat_source.py
 whoisfreaks/models/trust_signals.py
+whoisfreaks/models/typosquat_subdomain.py
+whoisfreaks/models/typosquat_subdomains_response.py
 whoisfreaks/models/typosquatting_domain.py
 whoisfreaks/models/typosquatting_response.py
 whoisfreaks/models/update_frequencies.py
