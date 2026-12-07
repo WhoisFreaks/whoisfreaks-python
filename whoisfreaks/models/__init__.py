@@ -28,6 +28,8 @@ from whoisfreaks.models.bulk_geolocation_request import BulkGeolocationRequest
 from whoisfreaks.models.bulk_whois_item import BulkWhoisItem
 from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
 from whoisfreaks.models.bulk_whois_response import BulkWhoisResponse
+from whoisfreaks.models.contact_detail import ContactDetail
+from whoisfreaks.models.contact_details_response import ContactDetailsResponse
 from whoisfreaks.models.country_metadata import CountryMetadata
 from whoisfreaks.models.currency import Currency
 from whoisfreaks.models.database_file_status import DatabaseFileStatus
@@ -73,6 +75,14 @@ from whoisfreaks.models.reverse_dns_response import ReverseDnsResponse
 from whoisfreaks.models.reverse_whois_response import ReverseWhoisResponse
 from whoisfreaks.models.risk_category import RiskCategory
 from whoisfreaks.models.route import Route
+from whoisfreaks.models.signup_fraud_domain import SignupFraudDomain
+from whoisfreaks.models.signup_fraud_domain_reputation import SignupFraudDomainReputation
+from whoisfreaks.models.signup_fraud_domain_reputation_pivot_matches_inner import SignupFraudDomainReputationPivotMatchesInner
+from whoisfreaks.models.signup_fraud_email import SignupFraudEmail
+from whoisfreaks.models.signup_fraud_ip import SignupFraudIp
+from whoisfreaks.models.signup_fraud_reason import SignupFraudReason
+from whoisfreaks.models.signup_fraud_request import SignupFraudRequest
+from whoisfreaks.models.signup_fraud_response import SignupFraudResponse
 from whoisfreaks.models.snapshot_status import SnapshotStatus
 from whoisfreaks.models.ssl_alternate_names import SslAlternateNames
 from whoisfreaks.models.ssl_authority_info import SslAuthorityInfo

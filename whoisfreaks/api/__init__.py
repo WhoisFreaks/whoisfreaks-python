@@ -3,6 +3,7 @@
 # import apis into api package
 from whoisfreaks.api.asnwhois_api import ASNWHOISApi
 from whoisfreaks.api.account_api import AccountApi
+from whoisfreaks.api.contact_details_api import ContactDetailsApi
 from whoisfreaks.api.dns_api import DNSApi
 from whoisfreaks.api.databases_asnwhois_api import DatabasesASNWHOISApi
 from whoisfreaks.api.databases_dns_api import DatabasesDNSApi
@@ -20,6 +21,7 @@ from whoisfreaks.api.geolocation_api import GeolocationApi
 from whoisfreaks.api.ip_reputation_api import IPReputationApi
 from whoisfreaks.api.ipwhois_api import IPWHOISApi
 from whoisfreaks.api.ssl_api import SSLApi
+from whoisfreaks.api.signup_fraud_detection_api import SignupFraudDetectionApi
 from whoisfreaks.api.subdomains_api import SubdomainsApi
 from whoisfreaks.api.typosquatting_api import TyposquattingApi
 from whoisfreaks.api.whois_api import WHOISApi

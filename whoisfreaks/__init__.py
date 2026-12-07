@@ -15,11 +15,12 @@
 """  # noqa: E501
 
 
-__version__ = "0.24.0"
+__version__ = "0.25.0"
 
 # import apis into sdk package
 from whoisfreaks.api.asnwhois_api import ASNWHOISApi
 from whoisfreaks.api.account_api import AccountApi
+from whoisfreaks.api.contact_details_api import ContactDetailsApi
 from whoisfreaks.api.dns_api import DNSApi
 from whoisfreaks.api.databases_asnwhois_api import DatabasesASNWHOISApi
 from whoisfreaks.api.databases_dns_api import DatabasesDNSApi
@@ -37,6 +38,7 @@ from whoisfreaks.api.geolocation_api import GeolocationApi
 from whoisfreaks.api.ip_reputation_api import IPReputationApi
 from whoisfreaks.api.ipwhois_api import IPWHOISApi
 from whoisfreaks.api.ssl_api import SSLApi
+from whoisfreaks.api.signup_fraud_detection_api import SignupFraudDetectionApi
 from whoisfreaks.api.subdomains_api import SubdomainsApi
 from whoisfreaks.api.typosquatting_api import TyposquattingApi
 from whoisfreaks.api.whois_api import WHOISApi
@@ -66,6 +68,8 @@ from whoisfreaks.models.bulk_geolocation_request import BulkGeolocationRequest
 from whoisfreaks.models.bulk_whois_item import BulkWhoisItem
 from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
 from whoisfreaks.models.bulk_whois_response import BulkWhoisResponse
+from whoisfreaks.models.contact_detail import ContactDetail
+from whoisfreaks.models.contact_details_response import ContactDetailsResponse
 from whoisfreaks.models.country_metadata import CountryMetadata
 from whoisfreaks.models.currency import Currency
 from whoisfreaks.models.database_file_status import DatabaseFileStatus
@@ -111,6 +115,14 @@ from whoisfreaks.models.reverse_dns_response import ReverseDnsResponse
 from whoisfreaks.models.reverse_whois_response import ReverseWhoisResponse
 from whoisfreaks.models.risk_category import RiskCategory
 from whoisfreaks.models.route import Route
+from whoisfreaks.models.signup_fraud_domain import SignupFraudDomain
+from whoisfreaks.models.signup_fraud_domain_reputation import SignupFraudDomainReputation
+from whoisfreaks.models.signup_fraud_domain_reputation_pivot_matches_inner import SignupFraudDomainReputationPivotMatchesInner
+from whoisfreaks.models.signup_fraud_email import SignupFraudEmail
+from whoisfreaks.models.signup_fraud_ip import SignupFraudIp
+from whoisfreaks.models.signup_fraud_reason import SignupFraudReason
+from whoisfreaks.models.signup_fraud_request import SignupFraudRequest
+from whoisfreaks.models.signup_fraud_response import SignupFraudResponse
 from whoisfreaks.models.snapshot_status import SnapshotStatus
 from whoisfreaks.models.ssl_alternate_names import SslAlternateNames
 from whoisfreaks.models.ssl_authority_info import SslAuthorityInfo
