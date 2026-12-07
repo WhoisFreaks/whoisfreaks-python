@@ -337,7 +337,7 @@ class DatabasesIPSecurityApi:
     ) -> SnapshotStatus:
         """IP Security Snapshot Status
 
-        IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -401,7 +401,7 @@ class DatabasesIPSecurityApi:
     ) -> ApiResponse[SnapshotStatus]:
         """IP Security Snapshot Status
 
-        IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -465,7 +465,7 @@ class DatabasesIPSecurityApi:
     ) -> RESTResponseType:
         """IP Security Snapshot Status
 
-        IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -550,7 +550,6 @@ class DatabasesIPSecurityApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(

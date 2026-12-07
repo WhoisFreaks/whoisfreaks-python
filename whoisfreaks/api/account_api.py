@@ -557,7 +557,7 @@ class AccountApi:
     ) -> str:
         """Rotate API Key
 
-        Rotate API Key. Returns the file/snapshot described by this operation.
+        Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -590,7 +590,6 @@ class AccountApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '401': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -621,7 +620,7 @@ class AccountApi:
     ) -> ApiResponse[str]:
         """Rotate API Key
 
-        Rotate API Key. Returns the file/snapshot described by this operation.
+        Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -654,7 +653,6 @@ class AccountApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '401': "str",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -685,7 +683,7 @@ class AccountApi:
     ) -> RESTResponseType:
         """Rotate API Key
 
-        Rotate API Key. Returns the file/snapshot described by this operation.
+        Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -718,7 +716,6 @@ class AccountApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '401': "str",
         }
         response_data = self.api_client.call_api(
             *_param,

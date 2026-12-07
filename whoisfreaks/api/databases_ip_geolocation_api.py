@@ -337,7 +337,7 @@ class DatabasesIPGeolocationApi:
     ) -> SnapshotStatus:
         """IP to City Snapshot Status
 
-        IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -401,7 +401,7 @@ class DatabasesIPGeolocationApi:
     ) -> ApiResponse[SnapshotStatus]:
         """IP to City Snapshot Status
 
-        IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -465,7 +465,7 @@ class DatabasesIPGeolocationApi:
     ) -> RESTResponseType:
         """IP to City Snapshot Status
 
-        IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -550,7 +550,6 @@ class DatabasesIPGeolocationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(
@@ -868,7 +867,7 @@ class DatabasesIPGeolocationApi:
     ) -> SnapshotStatus:
         """IP to Country Snapshot Status
 
-        IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -932,7 +931,7 @@ class DatabasesIPGeolocationApi:
     ) -> ApiResponse[SnapshotStatus]:
         """IP to Country Snapshot Status
 
-        IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -996,7 +995,7 @@ class DatabasesIPGeolocationApi:
     ) -> RESTResponseType:
         """IP to Country Snapshot Status
 
-        IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1081,7 +1080,6 @@ class DatabasesIPGeolocationApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(

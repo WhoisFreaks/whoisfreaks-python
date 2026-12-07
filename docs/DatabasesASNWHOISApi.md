@@ -92,11 +92,10 @@ Name | Type | Description  | Notes
 
 ASN WHOIS Snapshot Status
 
-ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Example
 
-* Api Key Authentication (ApiKeyAuth):
 
 ```python
 import whoisfreaks
@@ -110,16 +109,6 @@ configuration = whoisfreaks.Configuration(
     host = "https://api.whoisfreaks.com"
 )
 
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: ApiKeyAuth
-configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
 
 # Enter a context with an instance of the API client
 with whoisfreaks.ApiClient(configuration) as api_client:
@@ -147,7 +136,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

@@ -324,6 +324,7 @@ class DatabasesThreatFeedApi:
     ) -> bytearray:
         """Download a sample of the malware threat feed (CSV)
 
+        Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -387,6 +388,7 @@ class DatabasesThreatFeedApi:
     ) -> ApiResponse[bytearray]:
         """Download a sample of the malware threat feed (CSV)
 
+        Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -450,6 +452,7 @@ class DatabasesThreatFeedApi:
     ) -> RESTResponseType:
         """Download a sample of the malware threat feed (CSV)
 
+        Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -535,7 +538,6 @@ class DatabasesThreatFeedApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(
@@ -841,6 +843,7 @@ class DatabasesThreatFeedApi:
     ) -> bytearray:
         """Download a sample of the phishing threat feed (CSV)
 
+        Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -904,6 +907,7 @@ class DatabasesThreatFeedApi:
     ) -> ApiResponse[bytearray]:
         """Download a sample of the phishing threat feed (CSV)
 
+        Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -967,6 +971,7 @@ class DatabasesThreatFeedApi:
     ) -> RESTResponseType:
         """Download a sample of the phishing threat feed (CSV)
 
+        Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1052,7 +1057,6 @@ class DatabasesThreatFeedApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(
@@ -1358,6 +1362,7 @@ class DatabasesThreatFeedApi:
     ) -> bytearray:
         """Download a sample of the spam threat feed (CSV)
 
+        Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1421,6 +1426,7 @@ class DatabasesThreatFeedApi:
     ) -> ApiResponse[bytearray]:
         """Download a sample of the spam threat feed (CSV)
 
+        Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1484,6 +1490,7 @@ class DatabasesThreatFeedApi:
     ) -> RESTResponseType:
         """Download a sample of the spam threat feed (CSV)
 
+        Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1569,7 +1576,6 @@ class DatabasesThreatFeedApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(

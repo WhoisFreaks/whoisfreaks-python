@@ -337,7 +337,7 @@ class DatabasesIPWHOISApi:
     ) -> SnapshotStatus:
         """IP WHOIS Snapshot Status
 
-        IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -401,7 +401,7 @@ class DatabasesIPWHOISApi:
     ) -> ApiResponse[SnapshotStatus]:
         """IP WHOIS Snapshot Status
 
-        IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -465,7 +465,7 @@ class DatabasesIPWHOISApi:
     ) -> RESTResponseType:
         """IP WHOIS Snapshot Status
 
-        IP WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+        Latest IP WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -550,7 +550,6 @@ class DatabasesIPWHOISApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'ApiKeyAuth'
         ]
 
         return self.api_client.param_serialize(
