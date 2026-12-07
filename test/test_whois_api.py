@@ -55,6 +55,20 @@ class TestWHOISApi(unittest.TestCase):
         """
         pass
 
+    def test_whois_reverse_count(self) -> None:
+        """Test case for whois_reverse_count
+
+        Count reverse WHOIS matches
+        """
+        pass
+
+    def test_whois_reverse_v3(self) -> None:
+        """Test case for whois_reverse_v3
+
+        Reverse WHOIS lookup by email (v3.0)
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -22,7 +22,9 @@ from typing import Optional
 from typing_extensions import Annotated
 from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
 from whoisfreaks.models.bulk_whois_response import BulkWhoisResponse
+from whoisfreaks.models.reverse_whois_count_response import ReverseWhoisCountResponse
 from whoisfreaks.models.reverse_whois_response import ReverseWhoisResponse
+from whoisfreaks.models.reverse_whois_v3_response import ReverseWhoisV3Response
 from whoisfreaks.models.whois_historical_response import WhoisHistoricalResponse
 from whoisfreaks.models.whois_response import WhoisResponse
 
@@ -1274,6 +1276,708 @@ class WHOISApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v2.0/whois/reverse',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def whois_reverse_count(
+        self,
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or with * as a wildcard.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ReverseWhoisCountResponse:
+        """Count reverse WHOIS matches
+
+        Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
+        :type keyword: str
+        :param email: Email address in the WHOIS record, matched exactly or with * as a wildcard.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.
+        :type includes: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_count_serialize(
+            keyword=keyword,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
+            includes=includes,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisCountResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def whois_reverse_count_with_http_info(
+        self,
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or with * as a wildcard.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ReverseWhoisCountResponse]:
+        """Count reverse WHOIS matches
+
+        Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
+        :type keyword: str
+        :param email: Email address in the WHOIS record, matched exactly or with * as a wildcard.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.
+        :type includes: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_count_serialize(
+            keyword=keyword,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
+            includes=includes,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisCountResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def whois_reverse_count_without_preload_content(
+        self,
+        keyword: Annotated[Optional[StrictStr], Field(description="Domain keyword to search for. Matches every domain that contains it unless exact is true.")] = None,
+        email: Annotated[Optional[StrictStr], Field(description="Email address in the WHOIS record, matched exactly or with * as a wildcard.")] = None,
+        owner: Annotated[Optional[StrictStr], Field(description="Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        company: Annotated[Optional[StrictStr], Field(description="Company name in the WHOIS record. Matched as a phrase unless exact is true.")] = None,
+        mode: Annotated[Optional[StrictStr], Field(description="Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.")] = None,
+        exact: Annotated[Optional[StrictBool], Field(description="Set true to match keyword, owner or company exactly. Defaults to false.")] = None,
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Count reverse WHOIS matches
+
+        Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+
+        :param keyword: Domain keyword to search for. Matches every domain that contains it unless exact is true.
+        :type keyword: str
+        :param email: Email address in the WHOIS record, matched exactly or with * as a wildcard.
+        :type email: str
+        :param owner: Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type owner: str
+        :param company: Company name in the WHOIS record. Matched as a phrase unless exact is true.
+        :type company: str
+        :param mode: Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+        :type mode: str
+        :param exact: Set true to match keyword, owner or company exactly. Defaults to false.
+        :type exact: bool
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode=mini.
+        :type includes: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_count_serialize(
+            keyword=keyword,
+            email=email,
+            owner=owner,
+            company=company,
+            mode=mode,
+            exact=exact,
+            includes=includes,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisCountResponse",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _whois_reverse_count_serialize(
+        self,
+        keyword,
+        email,
+        owner,
+        company,
+        mode,
+        exact,
+        includes,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if keyword is not None:
+            
+            _query_params.append(('keyword', keyword))
+            
+        if email is not None:
+            
+            _query_params.append(('email', email))
+            
+        if owner is not None:
+            
+            _query_params.append(('owner', owner))
+            
+        if company is not None:
+            
+            _query_params.append(('company', company))
+            
+        if mode is not None:
+            
+            _query_params.append(('mode', mode))
+            
+        if exact is not None:
+            
+            _query_params.append(('exact', exact))
+            
+        if includes is not None:
+            
+            _query_params.append(('includes', includes))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v2.0/whois/reverse/count',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def whois_reverse_v3(
+        self,
+        email: Annotated[StrictStr, Field(description="Email address to search for, matched exactly or with * as a wildcard.")],
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous response. Leave out for the first page.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ReverseWhoisV3Response:
+        """Reverse WHOIS lookup by email (v3.0)
+
+        Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+
+        :param email: Email address to search for, matched exactly or with * as a wildcard. (required)
+        :type email: str
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+        :type includes: str
+        :param page_token: nextPageToken from the previous response. Leave out for the first page.
+        :type page_token: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_v3_serialize(
+            email=email,
+            includes=includes,
+            page_token=page_token,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisV3Response",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def whois_reverse_v3_with_http_info(
+        self,
+        email: Annotated[StrictStr, Field(description="Email address to search for, matched exactly or with * as a wildcard.")],
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous response. Leave out for the first page.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ReverseWhoisV3Response]:
+        """Reverse WHOIS lookup by email (v3.0)
+
+        Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+
+        :param email: Email address to search for, matched exactly or with * as a wildcard. (required)
+        :type email: str
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+        :type includes: str
+        :param page_token: nextPageToken from the previous response. Leave out for the first page.
+        :type page_token: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_v3_serialize(
+            email=email,
+            includes=includes,
+            page_token=page_token,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisV3Response",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def whois_reverse_v3_without_preload_content(
+        self,
+        email: Annotated[StrictStr, Field(description="Email address to search for, matched exactly or with * as a wildcard.")],
+        includes: Annotated[Optional[StrictStr], Field(description="Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.")] = None,
+        page_token: Annotated[Optional[StrictStr], Field(description="nextPageToken from the previous response. Leave out for the first page.")] = None,
+        format: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Reverse WHOIS lookup by email (v3.0)
+
+        Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+
+        :param email: Email address to search for, matched exactly or with * as a wildcard. (required)
+        :type email: str
+        :param includes: Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+        :type includes: str
+        :param page_token: nextPageToken from the previous response. Leave out for the first page.
+        :type page_token: str
+        :param format:
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._whois_reverse_v3_serialize(
+            email=email,
+            includes=includes,
+            page_token=page_token,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ReverseWhoisV3Response",
+            '4XX': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _whois_reverse_v3_serialize(
+        self,
+        email,
+        includes,
+        page_token,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if email is not None:
+            
+            _query_params.append(('email', email))
+            
+        if includes is not None:
+            
+            _query_params.append(('includes', includes))
+            
+        if page_token is not None:
+            
+            _query_params.append(('pageToken', page_token))
+            
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3.0/whois/reverse',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

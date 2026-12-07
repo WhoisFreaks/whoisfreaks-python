@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.26.0"
+__version__ = "0.27.0"
 
 # import apis into sdk package
 from whoisfreaks.api.asnwhois_api import ASNWHOISApi
@@ -72,6 +72,7 @@ from whoisfreaks.models.bulk_whois_request import BulkWhoisRequest
 from whoisfreaks.models.bulk_whois_response import BulkWhoisResponse
 from whoisfreaks.models.contact_detail import ContactDetail
 from whoisfreaks.models.contact_details_response import ContactDetailsResponse
+from whoisfreaks.models.contact_v3 import ContactV3
 from whoisfreaks.models.country_metadata import CountryMetadata
 from whoisfreaks.models.currency import Currency
 from whoisfreaks.models.database_file_status import DatabaseFileStatus
@@ -88,6 +89,7 @@ from whoisfreaks.models.domain_availability_response import DomainAvailabilityRe
 from whoisfreaks.models.domain_reputation_input import DomainReputationInput
 from whoisfreaks.models.domain_reputation_response import DomainReputationResponse
 from whoisfreaks.models.eligibility_info import EligibilityInfo
+from whoisfreaks.models.eligibility_info_v3 import EligibilityInfoV3
 from whoisfreaks.models.error_response import ErrorResponse
 from whoisfreaks.models.evidence_summary import EvidenceSummary
 from whoisfreaks.models.geo_asn import GeoAsn
@@ -108,6 +110,7 @@ from whoisfreaks.models.newly_status import NewlyStatus
 from whoisfreaks.models.personal_information import PersonalInformation
 from whoisfreaks.models.pivot_match import PivotMatch
 from whoisfreaks.models.registrar_information import RegistrarInformation
+from whoisfreaks.models.registrar_information_v3 import RegistrarInformationV3
 from whoisfreaks.models.registry_data import RegistryData
 from whoisfreaks.models.related_ioc import RelatedIoc
 from whoisfreaks.models.reputation_indicators import ReputationIndicators
@@ -115,10 +118,13 @@ from whoisfreaks.models.reputation_intelligence import ReputationIntelligence
 from whoisfreaks.models.reputation_signal import ReputationSignal
 from whoisfreaks.models.reputation_signals import ReputationSignals
 from whoisfreaks.models.reseller_contact import ResellerContact
+from whoisfreaks.models.reseller_contact_v3 import ResellerContactV3
 from whoisfreaks.models.reverse_dns_response import ReverseDnsResponse
 from whoisfreaks.models.reverse_dns_response_v22 import ReverseDnsResponseV22
 from whoisfreaks.models.reverse_dns_response_v23 import ReverseDnsResponseV23
+from whoisfreaks.models.reverse_whois_count_response import ReverseWhoisCountResponse
 from whoisfreaks.models.reverse_whois_response import ReverseWhoisResponse
+from whoisfreaks.models.reverse_whois_v3_response import ReverseWhoisV3Response
 from whoisfreaks.models.risk_category import RiskCategory
 from whoisfreaks.models.route import Route
 from whoisfreaks.models.signup_fraud_domain import SignupFraudDomain
@@ -137,6 +143,7 @@ from whoisfreaks.models.ssl_certificate_policy import SslCertificatePolicy
 from whoisfreaks.models.ssl_extensions_info import SslExtensionsInfo
 from whoisfreaks.models.ssl_public_key_info import SslPublicKeyInfo
 from whoisfreaks.models.ssl_response import SslResponse
+from whoisfreaks.models.ssl_response_v2 import SslResponseV2
 from whoisfreaks.models.ssl_unit_info import SslUnitInfo
 from whoisfreaks.models.subdomain import Subdomain
 from whoisfreaks.models.subdomains_response import SubdomainsResponse
@@ -152,5 +159,6 @@ from whoisfreaks.models.whois_historical_item import WhoisHistoricalItem
 from whoisfreaks.models.whois_historical_response import WhoisHistoricalResponse
 from whoisfreaks.models.whois_organization import WhoisOrganization
 from whoisfreaks.models.whois_person import WhoisPerson
+from whoisfreaks.models.whois_record_v3 import WhoisRecordV3
 from whoisfreaks.models.whois_response import WhoisResponse
 from whoisfreaks.models.whois_role import WhoisRole

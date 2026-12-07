@@ -23,6 +23,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -53,6 +54,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -76,6 +78,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -83,10 +86,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
@@ -107,6 +113,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -125,6 +132,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh
@@ -153,6 +161,7 @@ test/test_bulk_whois_response.py
 test/test_contact_detail.py
 test/test_contact_details_api.py
 test/test_contact_details_response.py
+test/test_contact_v3.py
 test/test_country_metadata.py
 test/test_currency.py
 test/test_database_file_status.py
@@ -183,6 +192,7 @@ test/test_domain_reputation_api.py
 test/test_domain_reputation_input.py
 test/test_domain_reputation_response.py
 test/test_eligibility_info.py
+test/test_eligibility_info_v3.py
 test/test_error_response.py
 test/test_evidence_summary.py
 test/test_geo_asn.py
@@ -206,6 +216,7 @@ test/test_newly_status.py
 test/test_personal_information.py
 test/test_pivot_match.py
 test/test_registrar_information.py
+test/test_registrar_information_v3.py
 test/test_registry_data.py
 test/test_related_ioc.py
 test/test_reputation_indicators.py
@@ -213,10 +224,13 @@ test/test_reputation_intelligence.py
 test/test_reputation_signal.py
 test/test_reputation_signals.py
 test/test_reseller_contact.py
+test/test_reseller_contact_v3.py
 test/test_reverse_dns_response.py
 test/test_reverse_dns_response_v22.py
 test/test_reverse_dns_response_v23.py
+test/test_reverse_whois_count_response.py
 test/test_reverse_whois_response.py
+test/test_reverse_whois_v3_response.py
 test/test_risk_category.py
 test/test_route.py
 test/test_signup_fraud_detection_api.py
@@ -237,6 +251,7 @@ test/test_ssl_certificate_policy.py
 test/test_ssl_extensions_info.py
 test/test_ssl_public_key_info.py
 test/test_ssl_response.py
+test/test_ssl_response_v2.py
 test/test_ssl_unit_info.py
 test/test_subdomain.py
 test/test_subdomains_api.py
@@ -255,6 +270,7 @@ test/test_whois_historical_item.py
 test/test_whois_historical_response.py
 test/test_whois_organization.py
 test/test_whois_person.py
+test/test_whois_record_v3.py
 test/test_whois_response.py
 test/test_whois_role.py
 tox.ini
@@ -306,6 +322,7 @@ whoisfreaks/models/bulk_whois_request.py
 whoisfreaks/models/bulk_whois_response.py
 whoisfreaks/models/contact_detail.py
 whoisfreaks/models/contact_details_response.py
+whoisfreaks/models/contact_v3.py
 whoisfreaks/models/country_metadata.py
 whoisfreaks/models/currency.py
 whoisfreaks/models/database_file_status.py
@@ -322,6 +339,7 @@ whoisfreaks/models/domain_availability_response.py
 whoisfreaks/models/domain_reputation_input.py
 whoisfreaks/models/domain_reputation_response.py
 whoisfreaks/models/eligibility_info.py
+whoisfreaks/models/eligibility_info_v3.py
 whoisfreaks/models/error_response.py
 whoisfreaks/models/evidence_summary.py
 whoisfreaks/models/geo_asn.py
@@ -342,6 +360,7 @@ whoisfreaks/models/newly_status.py
 whoisfreaks/models/personal_information.py
 whoisfreaks/models/pivot_match.py
 whoisfreaks/models/registrar_information.py
+whoisfreaks/models/registrar_information_v3.py
 whoisfreaks/models/registry_data.py
 whoisfreaks/models/related_ioc.py
 whoisfreaks/models/reputation_indicators.py
@@ -349,10 +368,13 @@ whoisfreaks/models/reputation_intelligence.py
 whoisfreaks/models/reputation_signal.py
 whoisfreaks/models/reputation_signals.py
 whoisfreaks/models/reseller_contact.py
+whoisfreaks/models/reseller_contact_v3.py
 whoisfreaks/models/reverse_dns_response.py
 whoisfreaks/models/reverse_dns_response_v22.py
 whoisfreaks/models/reverse_dns_response_v23.py
+whoisfreaks/models/reverse_whois_count_response.py
 whoisfreaks/models/reverse_whois_response.py
+whoisfreaks/models/reverse_whois_v3_response.py
 whoisfreaks/models/risk_category.py
 whoisfreaks/models/route.py
 whoisfreaks/models/signup_fraud_domain.py
@@ -371,6 +393,7 @@ whoisfreaks/models/ssl_certificate_policy.py
 whoisfreaks/models/ssl_extensions_info.py
 whoisfreaks/models/ssl_public_key_info.py
 whoisfreaks/models/ssl_response.py
+whoisfreaks/models/ssl_response_v2.py
 whoisfreaks/models/ssl_unit_info.py
 whoisfreaks/models/subdomain.py
 whoisfreaks/models/subdomains_response.py
@@ -386,6 +409,7 @@ whoisfreaks/models/whois_historical_item.py
 whoisfreaks/models/whois_historical_response.py
 whoisfreaks/models/whois_organization.py
 whoisfreaks/models/whois_person.py
+whoisfreaks/models/whois_record_v3.py
 whoisfreaks/models/whois_response.py
 whoisfreaks/models/whois_role.py
 whoisfreaks/py.typed

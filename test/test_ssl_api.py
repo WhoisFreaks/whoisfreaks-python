@@ -34,6 +34,13 @@ class TestSSLApi(unittest.TestCase):
         """
         pass
 
+    def test_ssl_lookup_v2(self) -> None:
+        """Test case for ssl_lookup_v2
+
+        SSL certificate lookup (v2.0)
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()
