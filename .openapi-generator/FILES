@@ -15,6 +15,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -49,7 +50,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
@@ -153,6 +156,7 @@ test/test_asnwhois_api.py
 test/test_bulk_dns_response.py
 test/test_bulk_domain_availability_request.py
 test/test_bulk_domain_availability_response.py
+test/test_bulk_domain_availability_response_v3.py
 test/test_bulk_geolocation_request.py
 test/test_bulk_ip_reputation_v2_request.py
 test/test_bulk_whois_item.py
@@ -187,7 +191,9 @@ test/test_dns_record.py
 test/test_dns_response.py
 test/test_domain_availability_api.py
 test/test_domain_availability_item.py
+test/test_domain_availability_item_v3.py
 test/test_domain_availability_response.py
+test/test_domain_availability_response_v3.py
 test/test_domain_reputation_api.py
 test/test_domain_reputation_input.py
 test/test_domain_reputation_response.py
@@ -315,6 +321,7 @@ whoisfreaks/models/asn_whois_response.py
 whoisfreaks/models/bulk_dns_response.py
 whoisfreaks/models/bulk_domain_availability_request.py
 whoisfreaks/models/bulk_domain_availability_response.py
+whoisfreaks/models/bulk_domain_availability_response_v3.py
 whoisfreaks/models/bulk_geolocation_request.py
 whoisfreaks/models/bulk_ip_reputation_v2_request.py
 whoisfreaks/models/bulk_whois_item.py
@@ -335,7 +342,9 @@ whoisfreaks/models/dns_entry_v22.py
 whoisfreaks/models/dns_record.py
 whoisfreaks/models/dns_response.py
 whoisfreaks/models/domain_availability_item.py
+whoisfreaks/models/domain_availability_item_v3.py
 whoisfreaks/models/domain_availability_response.py
+whoisfreaks/models/domain_availability_response_v3.py
 whoisfreaks/models/domain_reputation_input.py
 whoisfreaks/models/domain_reputation_response.py
 whoisfreaks/models/eligibility_info.py

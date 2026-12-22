@@ -34,10 +34,24 @@ class TestDomainAvailabilityApi(unittest.TestCase):
         """
         pass
 
+    def test_bulk_domain_availability_v3(self) -> None:
+        """Test case for bulk_domain_availability_v3
+
+        Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+        """
+        pass
+
     def test_domain_availability_v2(self) -> None:
         """Test case for domain_availability_v2
 
         Domain Availability Check with Suggestions
+        """
+        pass
+
+    def test_domain_availability_v3(self) -> None:
+        """Test case for domain_availability_v3
+
+        Domain Availability Check with Lifecycle Stage (v3.0)
         """
         pass
 

@@ -24,6 +24,7 @@ from whoisfreaks.models.asn_whois_response import AsnWhoisResponse
 from whoisfreaks.models.bulk_dns_response import BulkDnsResponse
 from whoisfreaks.models.bulk_domain_availability_request import BulkDomainAvailabilityRequest
 from whoisfreaks.models.bulk_domain_availability_response import BulkDomainAvailabilityResponse
+from whoisfreaks.models.bulk_domain_availability_response_v3 import BulkDomainAvailabilityResponseV3
 from whoisfreaks.models.bulk_geolocation_request import BulkGeolocationRequest
 from whoisfreaks.models.bulk_ip_reputation_v2_request import BulkIpReputationV2Request
 from whoisfreaks.models.bulk_whois_item import BulkWhoisItem
@@ -44,7 +45,9 @@ from whoisfreaks.models.dns_entry_v22 import DnsEntryV22
 from whoisfreaks.models.dns_record import DnsRecord
 from whoisfreaks.models.dns_response import DnsResponse
 from whoisfreaks.models.domain_availability_item import DomainAvailabilityItem
+from whoisfreaks.models.domain_availability_item_v3 import DomainAvailabilityItemV3
 from whoisfreaks.models.domain_availability_response import DomainAvailabilityResponse
+from whoisfreaks.models.domain_availability_response_v3 import DomainAvailabilityResponseV3
 from whoisfreaks.models.domain_reputation_input import DomainReputationInput
 from whoisfreaks.models.domain_reputation_response import DomainReputationResponse
 from whoisfreaks.models.eligibility_info import EligibilityInfo
